@@ -32,16 +32,23 @@ class MessageHandler {
     return "Cliente bello";
   }
 
-  // Limpia espacios extra
   const cleanName = fullName.trim();
 
-  // Divide por espacios
-  const nameParts = cleanName.split(/\s+/);
+  // Detectar si tiene letras (no solo emojis o símbolos)
+  const hasLetters = /[a-zA-ZáéíóúÁÉÍÓÚñÑ]/.test(cleanName);
 
-  // Toma solo el primer nombre
+  if (!hasLetters) {
+    return "Cliente bello";
+  }
+
+  const nameParts = cleanName.split(/\s+/);
   const firstName = nameParts[0];
 
-  return firstName;
+  return this.capitalize(firstName);
+}
+
+  capitalize(name) {
+  return name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
 }
 
   async sendWelcomeMessage(to, messageId, senderInfo) {
