@@ -8,8 +8,13 @@ class WebhookController {
     console.log(JSON.stringify(req.body, null, 2));
     
     const message = req.body.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
+
+    //obtiene la informacion que viene de la persona que ha mandado el mensaje
+    const senderInfo = req.body.entry?.[0]?.changes?.[0]?.value?.contacts?.[0];
+
+
     if (message) {
-      await messageHandler.handleIncomingMessage(message);
+      await messageHandler.handleIncomingMessage(message, senderInfo);
     }
     res.sendStatus(200);
   }
