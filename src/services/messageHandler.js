@@ -11,6 +11,7 @@ class MessageHandler {
 
       if(this.isGreeting(incomingMessage)) {
         await this.sendWelcomeMessage(message.from, message.id, senderInfo);
+        await this.sendWelcomeMenu(message.from);
       } else {
         const text = message.text.body;
         const response = `${text}`;
@@ -55,6 +56,23 @@ class MessageHandler {
     const name = this.getSenderName(senderInfo);
     const welcomeMessage = `Hola ${name}, Bienvenido a FRITOS MAYITO, un gusto atenderle! ¿En qué puedo ayudarte hoy?`;
     await whatsappService.sendMessage(to, welcomeMessage, messageId);
+  }
+
+  async sendWelcomeMenu(to) {
+    const menuMessage = "Elige una opcion";
+    const buttons = [
+      {
+        type: 'reply', reply: { id: 'option_1', title: '🥟 Ver menú' }
+      },
+      {
+        type: 'reply', reply: { id: 'option_2', title: '🛒 Hacer pedido' }
+      },
+      {
+        type: 'reply', reply: { id: 'option_3', title: '📍 Ubicación' }
+      }
+    ];
+
+    await whatsappService.sendInteractiveButtons(to, menuMessage, buttons);
   }
 
 }
