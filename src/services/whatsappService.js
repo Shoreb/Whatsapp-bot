@@ -76,6 +76,48 @@ class WhatsAppService {
     }
   }
 
+  async sendMediaMessage(to, type, mediaUrl, caption) {
+    try {
+      const mediaObject = {};
+
+      switch (type) {
+        case 'image':
+          mediaObject.image = { link: mediaUrl, caption: caption }
+          break;
+        case 'audio':
+          mediaObject.audio = { link: mediaUrl }
+          break;
+        case 'video':
+          mediaObject.video = { link: mediaUrl, caption: caption }
+          break;
+        case 'document':
+          mediaObject.document = { link: mediaUrl, caption: caption, filename: 'fritos_mayito.pdf' }
+          break;
+        default:
+          throw new Error('Not Supported Media Type')
+          
+      }
+
+      await axios({
+        method: 'POST',
+        url: `https://graph.facebook.com/${config.API_VERSION}/${config.BUSINESS_PHONE}/messages`,
+        headers: {
+          Authorization: `Bearer ${config.API_TOKEN}`,
+          "Content-Type": "application/json"
+        },
+        data: {
+          messaging_product: 'whatsapp',
+          to,
+          type: 'type',
+          ...mediaObject
+        },
+      });
+
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
 }
 
 export default new WhatsAppService();
