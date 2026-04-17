@@ -18,6 +18,10 @@ class MessageHandler {
         await whatsappService.sendMessage(message.from, response, message.id);
       }
       await whatsappService.markAsRead(message.id);
+    } else if (message?.type === 'interactive'){
+      const option = message?.interactive?.button_reply?.id;
+      await this.handleMenuOption(message.from, option);
+      await whatsappService.markAsRead(message.id);
     }
   }
   //Funcion
@@ -73,6 +77,24 @@ class MessageHandler {
     ];
 
     await whatsappService.sendInteractiveButtons(to, menuMessage, buttons);
+  }
+
+  async handleMenuOption(to, option) {
+    let response;
+    switch (option) {
+      case 'option_1':
+        response = 'Menu';
+        break;
+      case 'option_2':
+        response = 'Realiza tu pedido'
+        break;
+      case 'option_3':
+        response = 'Esta es nuestra ubicacion'
+        break;
+      default:
+        response = 'Lo siento, no entendi tu seleccion. Por favor elige una de las opciones'
+    }
+    await whatsappService.sendMessage(to, response);
   }
 
 }
